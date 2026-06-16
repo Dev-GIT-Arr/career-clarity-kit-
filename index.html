@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Clarity Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #4A7C6F;
+    --sage-light: #E8F2EF;
+    --sage-mid: #7FAF9F;
+    --amber: #C97B2E;
+    --amber-light: #FDF3E7;
+    --sky: #5B8FB9;
+    --sky-light: #EBF3FA;
+    --ink: #1E2A2A;
+    --ink-mid: #4A5757;
+    --ink-soft: #8A9898;
+    --cream: #FAFAF7;
+    --white: #FFFFFF;
+    --border: rgba(74,124,111,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Landing screen */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--sage); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: var(--sky); bottom: -80px; left: -80px; }
+  .orb-3 { width: 300px; height: 300px; background: var(--amber); top: 40%; left: 30%; }
+
+  .landing-inner {
+    max-width: 620px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--sage-mid);
+    opacity: 0.5;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .landing-sub {
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .time-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--ink-mid);
+    background: var(--white);
+    font-weight: 400;
+  }
+  .pill span { color: var(--sage); font-weight: 500; }
+
+  .start-btn {
+    background: var(--sage);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .start-btn:hover { background: #3A6A5F; transform: translateY(-1px); }
+  .start-btn:active { transform: translateY(0); }
+
+  .reassurance {
+    margin-top: 1.5rem;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  /* Session screen */
+  #session {
+    display: none;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .session-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--sage);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-nav { flex: 1; }
+
+  .phase-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+  .phase-item:hover { background: var(--sage-light); }
+  .phase-item.active {
+    background: var(--sage-light);
+    border-color: var(--border);
+  }
+  .phase-item.completed .phase-name { color: var(--sage); }
+  .phase-item.completed .phase-check { opacity: 1; }
+
+  .phase-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+  .phase-name {
+    font-size: 13px;
+    color: var(--ink-mid);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .phase-check { opacity: 0; color: var(--sage); font-size: 12px; transition: opacity 0.2s; }
+
+  .phase-time {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .progress-wrap {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--sage-light);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Main content */
+  .main-content {
+    padding: 3rem 4rem;
+    max-width: 720px;
+  }
+
+  .prompt-screen { display: none; }
+  .prompt-screen.active { display: block; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .phase-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+  .badge-opening { background: var(--sky-light); color: var(--sky); border-color: rgba(91,143,185,0.2); }
+  .badge-inventory { background: var(--sage-light); color: var(--sage); border-color: var(--border); }
+  .badge-reframe { background: var(--amber-light); color: var(--amber); border-color: rgba(201,123,46,0.2); }
+  .badge-floor { background: #F5EEF8; color: #7D3C98; border-color: rgba(125,60,152,0.2); }
+  .badge-plan { background: var(--sky-light); color: var(--sky); border-color: rgba(91,143,185,0.2); }
+
+  .phase-time-badge {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .prompt-question {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .prompt-context {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+    font-style: italic;
+    padding-left: 1rem;
+    border-left: 2px solid var(--sage-mid);
+    opacity: 0.8;
+  }
+
+  .response-area {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--white);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-weight: 300;
+  }
+  .response-area:focus {
+    border-color: var(--sage-mid);
+    box-shadow: 0 0 0 3px rgba(74,124,111,0.08);
+  }
+  .response-area::placeholder { color: var(--ink-soft); opacity: 0.6; }
+
+  .prompt-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+  }
+
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-mid);
+  }
+  .nav-btn:hover { background: var(--sage-light); border-color: var(--sage-mid); }
+  .nav-btn.primary {
+    background: var(--sage);
+    color: white;
+    border-color: var(--sage);
+  }
+  .nav-btn.primary:hover { background: #3A6A5F; }
+
+  .prompt-counter {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Summary screen */
+  #summary {
+    display: none;
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    background: var(--cream);
+  }
+
+  .summary-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .summary-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .summary-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .summary-header p {
+    color: var(--ink-mid);
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .summary-phase {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .summary-phase-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .summary-entry { margin-bottom: 1.25rem; }
+  .summary-entry:last-child { margin-bottom: 0; }
+  .summary-q {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    margin-bottom: 5px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .summary-a {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    white-space: pre-wrap;
+  }
+  .summary-a.empty { color: var(--ink-soft); font-style: italic; }
+
+  .plan-highlight {
+    background: var(--sage-light);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .plan-highlight .summary-phase-label { color: var(--sage); }
+
+  .restart-btn {
+    display: block;
+    margin: 2.5rem auto 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink-mid);
+    padding: 12px 32px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .restart-btn:hover { background: var(--sage-light); }
+
+  @media (max-width: 700px) {
+    .session-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .main-content { padding: 2rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-orb { filter: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Landing -->
+<div id="landing">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="landing-inner">
+    <div class="eyebrow">Career Clarity Kit</div>
+    <h1>You did everything <em>right.</em><br>Let's figure out what's next.</h1>
+    <p class="landing-sub">This isn't another career quiz or five-year plan template. It's a 90-minute thinking session designed for people who worked hard, followed the rules, and still ended up somewhere they didn't expect. You're not starting over — you're starting clearer.</p>
+    <div class="time-pills">
+      <div class="pill"><span>90 min</span> guided session</div>
+      <div class="pill"><span>13</span> reflection prompts</div>
+      <div class="pill"><span>1</span> concrete 30-day plan</div>
+    </div>
+    <button class="start-btn" onclick="startSession()">Begin your session</button>
+    <p class="reassurance">Your responses stay on your device. No account needed.</p>
+  </div>
+</div>
+
+<!-- Session -->
+<div id="session">
+  <div class="session-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Career Clarity Kit</div>
+      <nav class="phase-nav" id="phaseNav"></nav>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </aside>
+    <main class="main-content" id="mainContent"></main>
+  </div>
+</div>
+
+<!-- Summary -->
+<div id="summary">
+  <div class="summary-inner">
+    <div class="summary-header">
+      <h2>Your clarity snapshot</h2>
+      <p>Everything you worked through, in one place. Read it slowly — you might surprise yourself.</p>
+    </div>
+    <div id="summaryContent"></div>
+    <button class="restart-btn" onclick="restart()">Start a new session</button>
+  </div>
+</div>
+
+<script>
+const phases = [
+  {
+    id: 'opening',
+    label: 'Opening',
+    name: 'Check in with yourself',
+    time: '5 min',
+    badge: 'badge-opening',
+    badgeText: 'Before we begin',
+    prompts: [
+      {
+        q: 'How are you actually doing right now?',
+        context: 'Not "fine." What does this period of uncertainty feel like in your body, your sleep, your energy? Name it honestly so we can work with where you actually are — not where you wish you were.',
+        placeholder: 'Take your time with this one. There\'s no wrong answer.'
+      }
+    ]
+  },
+  {
+    id: 'inventory',
+    label: 'Phase 1',
+    name: 'Inventory',
+    time: '20 min',
+    badge: 'badge-inventory',
+    badgeText: 'Phase 1 — Inventory',
+    prompts: [
+      {
+        q: 'Forget the job title you were applying for. What did you actually get good at?',
+        context: 'In the internship, the club, the late nights. List the skills, not the roles. What can you genuinely do now that you couldn\'t do four years ago?',
+        placeholder: 'Think in verbs, not nouns. "I can analyze, organize, communicate, build..." rather than "I was a marketing intern."'
+      },
+      {
+        q: 'What did people consistently come to you for — even informally?',
+        context: 'What did you do that others avoided or struggled with? What felt obvious to you but seemed hard to everyone else around you?',
+        placeholder: 'Sometimes the most valuable things are the ones we take for granted in ourselves.'
+      },
+      {
+        q: 'What caught your genuine curiosity in the work you did — even in small moments?',
+        context: 'Not what you were supposed to care about. What actually made you lean forward, ask another question, or keep thinking about it after you left the room?',
+        placeholder: 'Even a flicker counts. What made you feel slightly more alive than the rest of the work?'
+      }
+    ]
+  },
+  {
+    id: 'reframe',
+    label: 'Phase 2',
+    name: 'Reframe',
+    time: '25 min',
+    badge: 'badge-reframe',
+    badgeText: 'Phase 2 — Reframe',
+    prompts: [
+      {
+        q: 'If you couldn\'t apply for a traditional job for one year, what would you do with your specific skills to create value for someone?',
+        context: 'Not hypothetically. Actually. Who would pay you for what you can do, even informally? Think small, think specific, think weird.',
+        placeholder: 'Freelance, consult, assist, teach, build, manage, create... what\'s the most honest answer?'
+      },
+      {
+        q: 'Who needs what you know — that isn\'t a corporation with a hiring freeze?',
+        context: 'Small businesses, nonprofits, individuals, startups, local organizations, online communities. Who is struggling with something you\'re already good at?',
+        placeholder: 'Think about the gap between what you can do and who in the real world actually needs it done.'
+      },
+      {
+        q: 'What door, if you walked through it, would surprise the people who knew you in college?',
+        context: 'Not the expected path — the unexpected one that still makes complete sense when you think about it. What direction would make people say "huh, I wouldn\'t have guessed that, but actually... yeah."',
+        placeholder: 'Sometimes the most honest next step is the one we\'ve been dismissing as unrealistic.'
+      }
+    ]
+  },
+  {
+    id: 'floor',
+    label: 'Phase 3',
+    name: 'The floor test',
+    time: '20 min',
+    badge: 'badge-floor',
+    badgeText: 'Phase 3 — The floor test',
+    prompts: [
+      {
+        q: 'What would make you dread Monday morning — not just dislike it, but feel it in your body on Sunday night?',
+        context: 'Be specific. Not "a bad job." What specific conditions, dynamics, or types of work genuinely deplete you? This is your floor — the things you won\'t trade your wellbeing for, even when the market is hard.',
+        placeholder: 'Micromanagement, isolation, meaningless tasks, toxic culture, physical discomfort... what actually breaks you down?'
+      },
+      {
+        q: 'What\'s the difference between a job that pays the bills and one that slowly hollows you out?',
+        context: 'You might not be able to be picky right now — and that\'s real. But there\'s still a line between surviving and eroding. Where exactly is that line for you?',
+        placeholder: 'What can you live with, even if it\'s not ideal, while you keep building toward something better?'
+      }
+    ]
+  },
+  {
+    id: 'plan',
+    label: 'Phase 4',
+    name: 'Your 30-day plan',
+    time: '25 min',
+    badge: 'badge-plan',
+    badgeText: 'Phase 4 — Your 30-day plan',
+    prompts: [
+      {
+        q: 'Based on everything above — what\'s the most interesting direction actually available to you right now?',
+        context: 'Not in an ideal world. In this world, this month, with what you actually have. What direction makes the most sense given your inventory, your reframe, and your floor?',
+        placeholder: 'It doesn\'t have to be perfect. It just has to be honest and possible.'
+      },
+      {
+        q: 'What are three things you could do this week — not this year, this week — that move you one step in that direction?',
+        context: 'Concrete, small, specific. Not "network more." More like "message two people from my last internship by Friday."',
+        placeholder: '1.\n2.\n3.'
+      },
+      {
+        q: 'Who in your existing network is connected to where you want to go — and what\'s one honest message you could send them?',
+        context: 'Not a cold email. Someone who already knows you. What would you actually say to them — not the polished LinkedIn version, the real version?',
+        placeholder: 'Name them, then draft the first two sentences of what you\'d say.'
+      }
+    ]
+  }
+];
+
+let responses = {};
+let currentPhaseIdx = 0;
+let currentPromptIdx = 0;
+
+function allPrompts() {
+  return phases.flatMap((p, pi) => p.prompts.map((pr, qi) => ({ phaseIdx: pi, promptIdx: qi, ...pr })));
+}
+
+function totalPrompts() { return allPrompts().length; }
+
+function answeredCount() {
+  return allPrompts().filter(p => {
+    const key = `${p.phaseIdx}-${p.promptIdx}`;
+    return responses[key] && responses[key].trim().length > 0;
+  }).length;
+}
+
+function startSession() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('session').style.display = 'block';
+  renderSidebar();
+  renderPrompt(0, 0);
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('phaseNav');
+  nav.innerHTML = phases.map((p, i) => `
+    <div class="phase-item ${i === currentPhaseIdx ? 'active' : ''}" id="nav-${i}" onclick="jumpToPhase(${i})">
+      <div class="phase-label">${p.label}</div>
+      <div class="phase-name">${p.name} <span class="phase-check">✓</span></div>
+      <div class="phase-time">${p.time}</div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((answeredCount() / totalPrompts()) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  phases.forEach((p, i) => {
+    const el = document.getElementById(`nav-${i}`);
+    if (!el) return;
+    const allAnswered = p.prompts.every((_, qi) => {
+      const key = `${i}-${qi}`;
+      return responses[key] && responses[key].trim().length > 0;
+    });
+    el.classList.toggle('completed', allAnswered);
+    el.classList.toggle('active', i === currentPhaseIdx);
+  });
+}
+
+function jumpToPhase(pi) {
+  saveCurrentResponse();
+  currentPhaseIdx = pi;
+  currentPromptIdx = 0;
+  renderPrompt(pi, 0);
+}
+
+function saveCurrentResponse() {
+  const ta = document.getElementById('current-response');
+  if (ta) {
+    responses[`${currentPhaseIdx}-${currentPromptIdx}`] = ta.value;
+  }
+}
+
+function renderPrompt(pi, qi) {
+  currentPhaseIdx = pi;
+  currentPromptIdx = qi;
+  const phase = phases[pi];
+  const prompt = phase.prompts[qi];
+  const key = `${pi}-${qi}`;
+  const savedVal = responses[key] || '';
+
+  const totalInPhase = phase.prompts.length;
+  const isLast = pi === phases.length - 1 && qi === phase.prompts.length - 1;
+  const isFirst = pi === 0 && qi === 0;
+
+  const content = document.getElementById('mainContent');
+  content.innerHTML = `
+    <div class="prompt-screen active">
+      <div class="phase-header">
+        <span class="phase-badge ${phase.badge}">${phase.badgeText}</span>
+        <span class="phase-time-badge">${phase.time}</span>
+      </div>
+      <h2 class="prompt-question">${prompt.q}</h2>
+      <p class="prompt-context">${prompt.context}</p>
+      <textarea
+        id="current-response"
+        class="response-area"
+        placeholder="${prompt.placeholder}"
+        oninput="autoSave()"
+      >${savedVal}</textarea>
+      <div class="prompt-nav">
+        ${!isFirst ? `<button class="nav-btn" onclick="goBack()">← Back</button>` : `<span></span>`}
+        <span class="prompt-counter">${qi + 1} of ${totalInPhase} in this phase</span>
+        ${isLast
+          ? `<button class="nav-btn primary" onclick="finish()">See my clarity snapshot →</button>`
+          : `<button class="nav-btn primary" onclick="goNext()">Next →</button>`
+        }
+      </div>
+    </div>
+  `;
+
+  renderSidebar();
+  document.getElementById('mainContent').scrollTop = 0;
+}
+
+function autoSave() {
+  const ta = document.getElementById('current-response');
+  if (ta) responses[`${currentPhaseIdx}-${currentPromptIdx}`] = ta.value;
+  updateProgress();
+}
+
+function goNext() {
+  saveCurrentResponse();
+  const phase = phases[currentPhaseIdx];
+  if (currentPromptIdx < phase.prompts.length - 1) {
+    renderPrompt(currentPhaseIdx, currentPromptIdx + 1);
+  } else if (currentPhaseIdx < phases.length - 1) {
+    renderPrompt(currentPhaseIdx + 1, 0);
+  }
+}
+
+function goBack() {
+  saveCurrentResponse();
+  if (currentPromptIdx > 0) {
+    renderPrompt(currentPhaseIdx, currentPromptIdx - 1);
+  } else if (currentPhaseIdx > 0) {
+    const prevPhase = phases[currentPhaseIdx - 1];
+    renderPrompt(currentPhaseIdx - 1, prevPhase.prompts.length - 1);
+  }
+}
+
+function finish() {
+  saveCurrentResponse();
+  document.getElementById('session').style.display = 'none';
+  renderSummary();
+  document.getElementById('summary').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function renderSummary() {
+  const container = document.getElementById('summaryContent');
+  container.innerHTML = phases.map((phase, pi) => {
+    const isLast = pi === phases.length - 1;
+    const entries = phase.prompts.map((prompt, qi) => {
+      const key = `${pi}-${qi}`;
+      const ans = responses[key] || '';
+      return `
+        <div class="summary-entry">
+          <div class="summary-q">${prompt.q}</div>
+          <div class="summary-a ${!ans.trim() ? 'empty' : ''}">${ans.trim() || 'Not answered'}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="${isLast ? 'plan-highlight' : 'summary-phase'}">
+        <div class="summary-phase-label">${phase.label} — ${phase.name}</div>
+        ${entries}
+      </div>
+    `;
+  }).join('');
+}
+
+function restart() {
+  responses = {};
+  currentPhaseIdx = 0;
+  currentPromptIdx = 0;
+  document.getElementById('summary').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+}
+</script>
+</body>
+</html>
